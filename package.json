@@ -1,0 +1,13 @@
+{
+  "name": "print-the-rest",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1"
+  }
+}

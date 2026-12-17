@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'"
+    />
+    <link rel="icon" href="data:," />
+    <meta
+      name="description"
+      content="Print the text that gets cut off in fillable PDF forms. Read the full answers and save a separate PDF in your browser. No uploads or sign-up."
+    />
+    <title>Print the Rest · Full answers from fillable PDFs</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+        margin: 0;
+        background: #f6f7fa;
+        color: #18253b;
+      }
+      main {
+        max-width: 950px;
+        margin: auto;
+        padding: 26px 26px 48px;
+      }
+      header,
+      .row,
+      nav,
+      .head,
+      .buttons {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      header,
+      .head,
+      nav {
+        justify-content: space-between;
+      }
+      header {
+        border-bottom: 1px solid #d3dbe6;
+        padding-bottom: 19px;
+      }
+      .brand {
+        font-weight: 790;
+        font-size: 22px;
+        letter-spacing: -1px;
+        gap: 9px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          normal clamp(42px, 6vw, 64px) / 1.03 Georgia,
+          serif;
+        letter-spacing: -0.05em;
+      }
+      h2 {
+        font-size: 23px;
+        line-height: 1.23;
+        letter-spacing: -0.8px;
+      }
+      small,
+      .quiet,
+      footer {
+        font-size: 14px;
+        color: #536078;
+      }
+      .intro {
+        margin: 52px 0 36px;
+        display: grid;
+        grid-template-columns: 1.27fr 1fr;
+        gap: 45px;
+        align-items: center;
+      }
+      .intro p {
+        font-size: 18px;
+        color: #536078;
+        margin-top: 20px;
+        max-width: 450px;
+      }
+      .figure {
+        padding: 24px 20px;
+        border-radius: 17px;
+        background: #e5ebf8;
+        transform: rotate(1deg);
+        min-width: 0;
+      }
+      .paper {
+        background: white;
+        box-shadow: 0 3px 12px #22395d18;
+        border-radius: 5px;
+        padding: 18px;
+        font:
+          16px/1.4 Georgia,
+          serif;
+      }
+      .clipped {
+        border: 1px solid #98a5bc;
+        overflow: hidden;
+        white-space: nowrap;
+        height: 31px;
+        padding: 4px 8px;
+        position: relative;
+      }
+      .clipped:after {
+        content: '+';
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        height: 17px;
+        width: 17px;
+        text-align: center;
+        font: bold 14px/17px system-ui;
+        background: #18253b;
+        color: white;
+      }
+      .tag {
+        font: 700 10px/1.4 system-ui;
+        letter-spacing: 1.4px;
+        color: #244fbb;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .rule {
+        margin: 13px 0;
+        border-top: 1px dashed #b4bfd7;
+      }
+      mark {
+        background: #ffe394;
+        color: inherit;
+        padding: 0 2px;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        font-weight: 650;
+        font-size: 15px;
+        padding: 11px 17px;
+        cursor: pointer;
+        border: 1px solid #d3dbe6;
+        background: white;
+        border-radius: 9px;
+      }
+      button:hover {
+        border-color: #244fbb;
+        color: #244fbb;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid #daa231;
+        outline-offset: 3px;
+      }
+      .primary {
+        background: #244fbb;
+        color: white;
+        border-color: #244fbb;
+      }
+      .primary:hover {
+        background: #163a91;
+        color: white;
+      }
+      .link {
+        padding: 5px 1px;
+        color: #244fbb;
+        background: transparent;
+        border: 0;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .drop {
+        text-align: center;
+        background: white;
+        padding: 30px 12px;
+        border: 2px dashed #aabddf;
+        border-radius: 16px;
+      }
+      .drop p {
+        margin-top: 7px;
+      }
+      .buttons {
+        justify-content: center;
+        gap: 24px;
+        margin-top: 19px;
+      }
+      .hover {
+        background: #eef3fe;
+        border-color: #244fbb;
+      }
+      footer {
+        border-top: 1px solid #d3dbe6;
+        margin-top: 32px;
+        padding-top: 14px;
+      }
+      details {
+        margin-top: 10px;
+      }
+      summary {
+        font-weight: 650;
+        cursor: pointer;
+      }
+      details p {
+        margin-top: 7px;
+      }
+      #status {
+        color: #85370a;
+        background: #fff2da;
+        border-radius: 9px;
+        margin: 18px 0;
+        padding: 14px;
+      }
+      #status:empty {
+        display: none;
+      }
+      #review {
+        padding-top: 26px;
+      }
+      .panel {
+        background: #e5ebf8;
+        border-radius: 15px;
+        padding: 22px;
+        margin: 17px 0;
+      }
+      .panel p {
+        margin-top: 7px;
+      }
+      .card {
+        background: white;
+        border: 1px solid #d3dbe6;
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin-top: 13px;
+        overflow-wrap: anywhere;
+      }
+      .card.off {
+        background: #f0f2f6;
+      }
+      .card.off .answer {
+        display: none;
+      }
+      label {
+        cursor: pointer;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-weight: 650;
+        font-size: 14px;
+      }
+      input[type='checkbox'] {
+        accent-color: #244fbb;
+        width: 19px;
+        height: 19px;
+        margin: 0;
+      }
+      .label {
+        background: transparent;
+        border: 0;
+        display: block;
+        width: 100%;
+        padding: 3px 0;
+        margin: 7px 0;
+        font-weight: 700;
+        font-size: 18px;
+        border-bottom: 1px solid #d3dbe6;
+      }
+      .answer {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font:
+          18px/1.6 Georgia,
+          serif;
+        margin-top: 9px;
+        max-height: 260px;
+        overflow: auto;
+      }
+      .badge {
+        font-size: 12px;
+        font-weight: 650;
+        padding: 4px 9px;
+        border-radius: 6px;
+        background: #e9effd;
+        color: #284486;
+      }
+      nav {
+        margin: 17px 0;
+      }
+      #doc {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+      #printout {
+        display: none;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 670px) {
+        main {
+          padding: 20px 16px;
+        }
+        header small {
+          font-size: 12px;
+        }
+        .intro {
+          display: block;
+          margin: 32px 0 24px;
+        }
+        .intro p {
+          font-size: 16px;
+          margin-top: 13px;
+        }
+        .figure {
+          padding: 12px;
+          margin-top: 22px;
+          transform: none;
+        }
+        .paper {
+          padding: 14px;
+        }
+        .buttons {
+          gap: 14px;
+        }
+        .drop {
+          padding: 23px 11px;
+        }
+        .panel,
+        .card {
+          padding: 16px;
+        }
+        .brand {
+          font-size: 20px;
+        }
+      }
+      @media print {
+        @page {
+          margin: 18mm;
+        }
+        body {
+          background: white;
+          color: black;
+        }
+        main {
+          display: none;
+        }
+        #printout {
+          display: block;
+        }
+        #printout h2 {
+          font-size: 14pt;
+          break-after: avoid;
+        }
+        #printout h3 {
+          font-size: 12pt;
+          margin: 18pt 0 6pt;
+          break-after: avoid;
+          overflow-wrap: anywhere;
+        }
+        #printout p {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          font: 12pt/1.5 serif;
+          orphans: 3;
+          widows: 3;
+        }
+        #printout small {
+          color: black;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand row">
+          <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#244fbb" />
+            <path
+              d="M10 11h20M10 17h16M10 23h20"
+              stroke="white"
+              stroke-width="2.6"
+            />
+            <path d="M10 29h13" stroke="#ffdf86" stroke-width="3.5" /></svg
+          >Print the Rest
+        </div>
+        <small>Works offline · No uploads</small>
+      </header>
+      <div id="start">
+        <section class="intro">
+          <div>
+            <h1>PDF cutting off<br />your answer?</h1>
+            <p>
+              Turn the full text saved in a fillable form into a separate,
+              readable PDF. Keep the original exactly as it is.
+            </p>
+          </div>
+          <div class="figure">
+            <div class="paper">
+              <span class="tag">ON THE FORM</span>
+              <div class="clipped">
+                They agreed to refund the full amount if the goods were returned
+                by Friday.
+              </div>
+              <div class="rule"></div>
+              <span class="tag">ON YOUR NEW PAGE</span>They agreed to refund the
+              full amount <mark>if the goods were returned by Friday.</mark>
+            </div>
+          </div>
+        </section>
+        <section id="drop" class="drop">
+          <h2>Drop your filled PDF here</h2>
+          <p class="quiet">
+            Use the copy where you can still click inside the answer box.
+          </p>
+          <div class="buttons">
+            <button class="primary" id="choose">Choose PDF</button
+            ><button class="link" id="demo">Try a sample →</button>
+          </div>
+        </section>
+        <input type="file" accept=".pdf,application/pdf" id="pick" hidden />
+      </div>
+      <section id="review" hidden>
+        <div class="head">
+          <span class="quiet" id="doc"></span
+          ><button class="link" id="clear">Start over</button>
+        </div>
+        <div class="panel">
+          <h2 id="headline"></h2>
+          <p id="hint"></p>
+          <p class="quiet" id="warning"></p>
+          <div class="row" style="margin-top: 16px">
+            <button class="primary" id="save">Download answer sheet</button
+            ><button id="print">Print selected</button
+            ><button class="link" id="source" hidden>
+              See sample original
+            </button>
+          </div>
+        </div>
+        <p class="quiet">
+          Review your selection before sharing. You can edit a heading to match
+          the question. Page numbers refer to the original PDF.
+        </p>
+        <nav>
+          <b id="count"></b>
+          <div class="row">
+            <button class="link" id="all">Select all</button
+            ><button class="link" id="none">Clear selection</button>
+          </div>
+        </nav>
+        <div id="cards"></div>
+      </section>
+      <div role="status" id="status"></div>
+      <footer>
+        <p>
+          For personal records and review. If you’re submitting a form, check
+          whether separate answer sheets are accepted.
+        </p>
+        <details>
+          <summary>Which files work?</summary>
+          <p>
+            Standard fillable PDF text boxes with saved answers, up to 30 MB.
+            Scans, flattened copies, XFA forms, encrypted files, freehand notes
+            and text added as annotations aren’t supported. Text that was never
+            saved cannot be recovered.
+          </p>
+        </details>
+        <details>
+          <summary>How are answers chosen?</summary>
+          <p>
+            The tool checks the length and layout of saved text. It prioritizes
+            likely candidates. Your printer may show different results. Review
+            the short entries too. For text outside the built-in font, use Print
+            selected and choose Save as PDF. It skips password fields and boxes
+            marked hidden or nonprinting. Only selected text and headings appear
+            in the answer sheet. Original signatures and formatting stay on the
+            original.
+          </p>
+        </details>
+        <details>
+          <summary>Where does my file go?</summary>
+          <p>
+            Your PDF stays in this tab. This tool has no accounts, uploads or
+            analytics. Closing the tab clears this session. Keep downloaded
+            files private.
+          </p>
+        </details>
+        <p style="margin-top: 18px">
+          Free and open source ·
+          <a
+            href="https://github.com/lawyered0/print-the-rest"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View on GitHub</a
+          >
+        </p>
+      </footer>
+    </main>
+    <div id="printout"></div>
+    <script>
+      /* LIBRARY */
+    </script>
+    <script>
+      /* APPLICATION */
+    </script>
+  </body>
+</html>
