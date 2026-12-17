@@ -4,7 +4,7 @@ You can scroll through your whole answer on screen. On paper, the last paragraph
 
 Print the Rest reads the answers saved in a fillable PDF and puts the ones you choose on a separate sheet. Each answer includes its heading and the original page number. Your form stays unchanged.
 
-**[Download the offline app](https://github.com/lawyered0/print-the-rest/releases/latest/download/Print-the-Rest.html)** and open it in a browser. Choose **Try a sample** to see what happens to a refund request when the last paragraph disappears.
+**[Open Print the Rest](https://print-the-rest.ashley-1451.chatgpt.site)** or **[download the offline app](https://github.com/lawyered0/print-the-rest/releases/latest/download/Print-the-Rest.html)** and open it in a browser. Choose **Try a sample** to see what happens to a refund request when the last paragraph disappears.
 
 ## How to use it
 
